@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { describe, expect, it, vi } from 'vitest';
 
-import { APIError, errorHandler } from './errorHandler';
+import { APIError, errorHandler, legacyErrorHandler } from './errorHandler';
 import type { RequestVariables } from './requestLogger';
 
 const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
@@ -86,5 +86,26 @@ describe('errorHandler', () => {
         const res = await noLogger.request('/e');
         expect(res.status).toBe(400);
         expect(await res.json()).toEqual({ error: 'silent' });
+    });
+});
+
+describe('legacyErrorHandler', () => {
+    it('serves an app whose env has none of the request-logger variables', async () => {
+        const app = new Hono<{ Variables: { user: { id: string } } }>();
+        app.onError(legacyErrorHandler);
+        app.get('/e', () => {
+            throw new APIError('gone', 410);
+        });
+        app.get('/boom', () => {
+            throw new Error('boom');
+        });
+
+        const apiError = await app.request('/e');
+        expect(apiError.status).toBe(410);
+        expect(await apiError.json()).toEqual({ error: 'gone' });
+
+        const plain = await app.request('/boom');
+        expect(plain.status).toBe(500);
+        expect(await plain.json()).toEqual({ error: 'boom' });
     });
 });
