@@ -1,4 +1,4 @@
-import type { Context } from 'hono';
+import type { Context, Env } from 'hono';
 
 import type { ILogger } from '../logger/types';
 import type { RequestVariables } from './requestLogger';
@@ -12,19 +12,27 @@ export class APIError extends Error {
     }
 }
 
+type ErrorStatus = 400 | 401 | 403 | 404 | 409 | 410 | 413 | 429 | 500 | 502 | 503;
+
+const statusOf = (err: Error): ErrorStatus => {
+    const e: Error & { status?: number } = err;
+
+    // SAFETY: c.json accepts any numeric status at runtime; the union only satisfies Hono's ContentfulStatusCode typing for statuses callers attach to errors.
+    return (e.status ?? 500) as ErrorStatus;
+};
+
+// Reads no request variables, so it fits an app with any Hono env.
+export const legacyErrorHandler = <E extends Env>(err: Error, c: Context<E>): Response =>
+    c.json({ error: err.message ?? 'Internal Server Error' }, statusOf(err));
+
 // 5xx is logged at `error`, expected APIError 4xx (incl. 429) at `warn` so
-// the dashboard's "Errors logged" panel reflects the right severity. If a
-// logger is not provided (e.g. consumers still wiring it up), the handler
-// silently degrades to its previous behaviour — just the JSON response.
+// the dashboard's "Errors logged" panel reflects the right severity. Without a
+// logger it is legacyErrorHandler.
 export const errorHandler =
     (logger?: ILogger) =>
     (err: Error, c: Context<RequestVariables>): Response => {
-        const e: Error & { status?: number } = err;
-
-        // SAFETY: c.json accepts any numeric status at runtime; the union only satisfies Hono's ContentfulStatusCode typing for statuses callers attach to errors.
-        const statusCode = (e.status ?? 500) as 400 | 401 | 403 | 404 | 409 | 413 | 429 | 500 | 502 | 503;
-
         if (logger) {
+            const statusCode = statusOf(err);
             const requestId = c.get('requestId');
             const method = c.req.method;
             const path = c.req.path;
@@ -44,11 +52,5 @@ export const errorHandler =
             }
         }
 
-        return c.json({ error: e.message ?? 'Internal Server Error' }, statusCode);
+        return legacyErrorHandler(err, c);
     };
-
-// Keep the no-logger handler exported for backwards compatibility with
-// consumers that called `app.onError(errorHandler)` directly without the
-// factory. (createApp always wires the factory; this is only for tests
-// and ad-hoc wiring.)
-export const legacyErrorHandler = errorHandler();
