@@ -1,3 +1,10 @@
+# [9.1.0](https://github.com/igor-siergiej/utils/compare/v9.0.0...v9.1.0) (2026-12-02)
+
+
+### Features
+
+* **api-utils:** legacyErrorHandler accepts an app with any Hono env ([#42](https://github.com/igor-siergiej/utils/issues/42)) ([17778d1](https://github.com/igor-siergiej/utils/commit/17778d1b44c8dea366a8e21d6b0c71e66db8dae7))
+
 # [9.0.0](https://github.com/igor-siergiej/utils/compare/v8.0.0...v9.0.0) (2026-11-22)
 
 
