@@ -22,12 +22,24 @@
     },
     {
       "description": "vite-plus pins its own oxlint/oxfmt/vitest; bump the toolchain as one.",
-      "matchPackageNames": ["vite-plus", "vite", "@voidzero-dev/**", "oxlint", "oxfmt", "@oxlint/plugins", "vitest", "@vitest/**"],
+      "matchPackageNames": [
+        "vite-plus",
+        "vite",
+        "@voidzero-dev/**",
+        "oxlint",
+        "oxfmt",
+        "@oxlint/plugins",
+        "vitest",
+        "@vitest/**"
+      ],
       "groupName": "toolchain"
     },
     { "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"], "groupName": "react" },
     { "matchPackageNames": ["radix-ui", "@radix-ui/**"], "groupName": "radix" },
-    { "matchPackageNames": ["semantic-release", "@semantic-release/**", "@commitlint/**"], "groupName": "release tooling" },
+    {
+      "matchPackageNames": ["semantic-release", "@semantic-release/**", "@commitlint/**"],
+      "groupName": "release tooling"
+    },
     { "matchPackageNames": ["astro", "@astrojs/**", "@keystatic/**"], "groupName": "astro" },
     { "matchManagers": ["github-actions"], "groupName": "github actions" },
     {
@@ -35,6 +47,10 @@
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "dev dependencies (non-major)"
     },
-    { "matchManagers": ["docker-compose", "dockerfile"], "matchUpdateTypes": ["minor", "patch", "digest"], "groupName": "docker images (non-major)" }
+    {
+      "matchManagers": ["docker-compose", "dockerfile"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "docker images (non-major)"
+    }
   ]
 }
