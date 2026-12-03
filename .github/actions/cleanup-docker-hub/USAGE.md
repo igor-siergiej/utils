@@ -8,7 +8,7 @@ Add to your release workflow after the docker build/push step:
 
 ```yaml
 - name: Cleanup old Docker images
-  uses: igurusama/utils/.github/actions/cleanup-docker-hub@main
+  uses: igor-siergiej/utils/.github/actions/cleanup-docker-hub@main
   with:
     image: igurusama/your-app-name
   env:
