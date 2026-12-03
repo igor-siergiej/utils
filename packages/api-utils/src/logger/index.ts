@@ -2,6 +2,21 @@ import type { ILogger } from './types';
 
 const RESERVED_KEYS = new Set(['ts', 'level', 'message', 'meta']);
 
+interface SerializedError {
+    name: string;
+    message: string;
+    stack?: string;
+    cause?: Error['cause'];
+}
+
+const serializeError = (error: Error): SerializedError => {
+    const serialized: SerializedError = { name: error.name, message: error.message, stack: error.stack };
+
+    if (error.cause !== undefined) serialized.cause = error.cause;
+
+    return serialized;
+};
+
 export class Logger implements ILogger {
     private format(level: string, message: string, meta: Array<unknown>): string {
         // Stable shape so Promtail/Loki can `| json` and reach the structured
@@ -23,7 +38,11 @@ export class Logger implements ILogger {
         const flattened = first && Object(first) === first && !(first instanceof Function) ? Object.entries(first) : [];
         const topLevel = flattened.filter(([key]) => !RESERVED_KEYS.has(key));
 
-        return JSON.stringify({ ...base, meta, ...Object.fromEntries(topLevel) });
+        // Error properties are non-enumerable, so JSON.stringify would write them as {}. A cause goes back
+        // through the replacer, so nested errors serialize too.
+        return JSON.stringify({ ...base, meta, ...Object.fromEntries(topLevel) }, (_key, value) =>
+            value instanceof Error ? serializeError(value) : value
+        );
     }
 
     public info = (message: string, ...meta: Array<unknown>): void => {

@@ -56,4 +56,19 @@ describe('Logger', () => {
         expect(console.warn).toHaveBeenCalledTimes(1);
         expect(console.error).toHaveBeenCalledTimes(1);
     });
+    it('keeps the name, message and stack of Error values, top level and nested', () => {
+        const logger = new Logger();
+        const cause = new Error('socket closed');
+
+        logger.error('request failed', new TypeError('bad input', { cause }), { userId: 'u1', error: cause });
+        const obj = JSON.parse(vi.mocked(console.error).mock.calls[0][0]);
+
+        expect(obj.meta[0]).toMatchObject({
+            name: 'TypeError',
+            message: 'bad input',
+            stack: expect.stringContaining('TypeError: bad input'),
+            cause: { name: 'Error', message: 'socket closed' },
+        });
+        expect(obj.meta[1].error).toMatchObject({ name: 'Error', message: 'socket closed' });
+    });
 });
