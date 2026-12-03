@@ -1,3 +1,10 @@
+# [9.3.0](https://github.com/igor-siergiej/utils/compare/v9.2.1...v9.3.0) (2026-12-03)
+
+
+### Features
+
+* **api-utils:** DependencyContainer.registerFactory for lazy singletons built by a function ([#47](https://github.com/igor-siergiej/utils/issues/47)) ([839c9bc](https://github.com/igor-siergiej/utils/commit/839c9bc04f1056e90f40934bbf053b347d6cb507))
+
 ## [9.2.1](https://github.com/igor-siergiej/utils/compare/v9.2.0...v9.2.1) (2026-12-03)
 
 
