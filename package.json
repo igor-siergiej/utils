@@ -33,21 +33,21 @@
     "build:config": "turbo run build --filter=@imapps/oxc-config"
   },
   "devDependencies": {
-    "@imapps/oxc-config": "*",
-    "@oxlint/plugins": "1.93.0",
-    "@semantic-release/changelog": "^6.0.3",
+    "@imapps/oxc-config": "workspace:*",
+    "@oxlint/plugins": "1.96.0",
+    "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/commit-analyzer": "^13.0.0",
     "@semantic-release/exec": "^7.1.0",
-    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/git": "^11.0.1",
     "@semantic-release/release-notes-generator": "^14.0.1",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.0",
-    "oxfmt": "0.78.0",
-    "oxlint": "1.93.0",
+    "lint-staged": "^17.6.3",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "rimraf": "^6.0.1",
-    "semantic-release": "^24.2.0",
+    "semantic-release": "^25.0.9",
     "tsup": "^8.3.0",
     "turbo": "^2.9.14",
-    "typescript": "^5.9.2"
+    "typescript": "^7.0.2"
   }
 }

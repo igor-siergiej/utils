@@ -4,7 +4,7 @@ import { defineConfig } from 'tsup';
 // through Node, so every entry point is shipped as built JS.
 export default defineConfig({
     entry: { oxlint: 'src/oxlint.ts', oxfmt: 'src/oxfmt.ts', 'anti-slop': 'anti-slop/index.ts' },
-    dts: { entry: { oxlint: 'src/oxlint.ts', oxfmt: 'src/oxfmt.ts' } },
+    dts: false,
     format: ['esm'],
     sourcemap: true,
     clean: true,

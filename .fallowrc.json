@@ -1,0 +1,11 @@
+{
+  "entry": ["oxfmt.config.ts", "scripts/**/*.{ts,mjs}"],
+  "ignorePatterns": [
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/build/**",
+    "**/coverage/**",
+    "packages/oxc-config/anti-slop/**"
+  ],
+  "ignoreDependencies": ["@oxlint/plugins"]
+}

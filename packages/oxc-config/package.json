@@ -27,20 +27,20 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "clean": "rimraf build",
     "prepack": "bun run clean && bun run build",
     "test": "tsup && vitest run"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.93.0",
+    "@oxlint/plugins": "1.96.0",
     "@types/node": "^24.3.0",
-    "oxfmt": "0.78.0",
-    "oxlint": "1.93.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "rimraf": "^6.0.1",
     "tsup": "^8.5.0",
-    "typescript": "^5.9.2",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.10"
   },
   "peerDependencies": {

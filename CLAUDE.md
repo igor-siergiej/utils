@@ -6,7 +6,7 @@ im-apps-utils is a shared utilities monorepo containing common code and infrastr
 ## Architecture
 - **Monorepo Structure**: Bun workspaces with shared linting and build configuration
 - **Publishing**: Automated GitHub Actions publishing to npmjs.org
-- **Build System**: TypeScript + tsup for dual CommonJS/ESM builds
+- **Build System**: tsup emits dual CommonJS/ESM JS; `tsc -p tsconfig.build.json` (TypeScript 7) emits the `.d.ts` files, since TS 7 has no JS API for tsup's bundled dts
 - **Testing**: Vitest with coverage reporting
 - **Linting**: Oxlint (lint, with the vendored anti-slop rules) + Oxfmt (formatting), shared via `@imapps/oxc-config`
 - **Registry**: npmjs.org (`https://registry.npmjs.org/`)
@@ -141,7 +141,7 @@ bun add @imapps/api-utils @imapps/web-utils
 ## Development Standards
 - **TypeScript**: Strict configuration with full type safety
 - **Oxlint + Oxfmt**: Shared configuration (`@imapps/oxc-config`) for linting (incl. anti-slop rules), formatting, and import sorting
-- **Build**: Dual CommonJS/ESM output via tsup
+- **Build**: Dual CommonJS/ESM JS via tsup, declarations via `tsc -p tsconfig.build.json`
 - **Testing**: Vitest with coverage reporting for api-utils
 - **Package Manager**: Bun for fast, reliable dependency management
 - **Versioning**: Semantic versioning with automated patch bumps via semantic-release
