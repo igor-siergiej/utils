@@ -9,13 +9,6 @@
     "url": "https://github.com/igor-siergiej/utils.git"
   },
   "packageManager": "bun@1.4.4",
-  "lint-staged": {
-    "*.{ts,tsx,mts,cts,js,jsx}": [
-      "oxlint --fix --no-error-on-unmatched-pattern",
-      "oxfmt --no-error-on-unmatched-pattern"
-    ],
-    "*.json": "oxfmt --no-error-on-unmatched-pattern"
-  },
   "workspaces": [
     "packages/*"
   ],
@@ -24,30 +17,26 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean",
-    "lint": "bun run build:config && oxlint && oxfmt --check",
-    "lint:fix": "bun run build:config && oxlint --fix && oxfmt && oxlint",
-    "format": "bun run build:config && oxfmt",
-    "prepare": "husky",
-    "release": "bunx semantic-release",
-    "release:dry": "bunx semantic-release --dry-run --no-ci",
-    "build:config": "turbo run build --filter=@imapps/oxc-config"
+    "lint": "bun run build:config && vp check",
+    "lint:fix": "bun run build:config && vp check --fix",
+    "format": "bun run build:config && vp fmt",
+    "prepare": "vp config --no-agent",
+    "release": "bun run build:release && semantic-release",
+    "release:dry": "bun run build:release && semantic-release --dry-run --no-ci",
+    "build:config": "turbo run build --filter=@imapps/oxc-config",
+    "build:release": "turbo run build --filter=@imapps/release-config"
   },
   "devDependencies": {
     "@imapps/oxc-config": "workspace:*",
-    "@oxlint/plugins": "1.96.0",
-    "@semantic-release/changelog": "^7.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.0",
-    "@semantic-release/exec": "^7.1.0",
-    "@semantic-release/git": "^11.0.1",
-    "@semantic-release/release-notes-generator": "^14.0.1",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "@imapps/release-config": "workspace:*",
     "rimraf": "^6.0.1",
     "semantic-release": "^25.0.9",
     "tsup": "^8.3.0",
     "turbo": "^2.9.14",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "catalog": {
+    "vite-plus": "1.6.0"
   }
 }

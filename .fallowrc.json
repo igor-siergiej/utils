@@ -1,5 +1,5 @@
 {
-  "entry": ["oxfmt.config.ts", "scripts/**/*.{ts,mjs}"],
+  "entry": ["vite.config.ts", "release.config.mjs", "scripts/**/*.{ts,mjs}"],
   "ignorePatterns": [
     "**/*.test.ts",
     "**/*.test.tsx",
@@ -7,5 +7,5 @@
     "**/coverage/**",
     "packages/oxc-config/anti-slop/**"
   ],
-  "ignoreDependencies": ["@oxlint/plugins"]
+  "ignoreDependencies": ["@oxlint/plugins", "@semantic-release/exec"]
 }

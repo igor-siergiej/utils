@@ -11,6 +11,7 @@ Architecture: [docs/diagrams/architecture.excalidraw](docs/diagrams/architecture
 | [`@imapps/api-utils`](packages/api-utils/README.md) | Config, logger, DI container, Mongo + S3 object store connections; `./hono` app factory, CORS, request logging, error handler | `packages/api` of shoppingo, mixtape, jewellery-catalogue, imapps-template; kivo |
 | [`@imapps/web-utils`](packages/web-utils/README.md) | React JWT auth: providers, `ProtectedRoute`, token hooks/utils | `packages/web` of shoppingo, mixtape, jewellery-catalogue |
 | [`@imapps/oxc-config`](packages/oxc-config/README.md) | Shared Oxlint + Oxfmt config with vendored anti-slop rules | this repo, kivo |
+| [`@imapps/release-config`](packages/release-config/README.md) | Shared semantic-release config factory | every IM Apps repo |
 | [`@imapps/dev-scripts`](packages/dev-scripts/README.md) | `fallow-audit` bin (dead-code/complexity audit, same as CI) | most app and site repos |
 
 "Used by" is a scan of `/home/home/imapps/*/package.json` (and `packages/*`), not exhaustive; `jc-*` checkouts are jewellery-catalogue branch clones.
@@ -53,13 +54,15 @@ Per-package versioning (multi-semantic-release) is **not implemented**: there is
 bun install
 bun run build      # turbo run build
 bun run test       # turbo run test
-bun run lint       # build oxc-config, then oxlint && oxfmt --check
+bun run lint       # build oxc-config, then vp check
 bun run release:dry
 ```
 
 The `oxc-config` consumer tests have a 30-second per-test timeout: they run real CLI subprocesses, and the nested Turbo build-graph check can exceed Vitest's default 5 seconds on a cold start.
 
-Husky + lint-staged run `oxlint --fix` and `oxfmt` on staged files on commit (the hook builds `@imapps/oxc-config` first).
+The `.vite-hooks/pre-commit` hook runs `vp staged` (`vp check --fix` on staged files) after building `@imapps/oxc-config`. `bun install` wires it up via `vp config`.
+
+Renovate: `default.json` is the shared preset every repo extends (`local>igor-siergiej/utils`).
 
 `docker/docker-compose.yml` provides shared dev backing services, bound to `127.0.0.1`: MongoDB 7 (`27017`), RustFS S3-compatible object store (`9000`, console `9001`, creds `rustfsadmin`/`rustfsadmin`) with buckets created for jewellery-catalogue and shoppingo, and Navidrome (`4533`) reading `../../mixtape/music`. Credentials are dev-only placeholders in the compose file.
 

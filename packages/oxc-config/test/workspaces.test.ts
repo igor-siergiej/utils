@@ -7,7 +7,14 @@ import { afterAll, describe, expect, it } from 'vitest';
 
 const repoDir = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const fixturesRoot = join(repoDir, 'packages/oxc-config/.tmp-fixtures/workspaces');
-const supportedPackages = ['@imapps/api-utils', '@imapps/dev-scripts', '@imapps/oxc-config', '@imapps/web-utils'];
+
+const supportedPackages = [
+    '@imapps/api-utils',
+    '@imapps/dev-scripts',
+    '@imapps/oxc-config',
+    '@imapps/release-config',
+    '@imapps/web-utils',
+];
 
 mkdirSync(fixturesRoot, { recursive: true });
 

@@ -8,7 +8,7 @@ im-apps-utils is a shared utilities monorepo containing common code and infrastr
 - **Publishing**: Automated GitHub Actions publishing to npmjs.org
 - **Build System**: tsup emits dual CommonJS/ESM JS; `tsc -p tsconfig.build.json` (TypeScript 7) emits the `.d.ts` files, since TS 7 has no JS API for tsup's bundled dts
 - **Testing**: Vitest with coverage reporting
-- **Linting**: Oxlint (lint, with the vendored anti-slop rules) + Oxfmt (formatting), shared via `@imapps/oxc-config`
+- **Linting**: Vite+ (`vp check`: Oxlint with the vendored anti-slop rules + Oxfmt), presets shared via `@imapps/oxc-config`; git hooks in `.vite-hooks/`
 - **Registry**: npmjs.org (`https://registry.npmjs.org/`)
 
 ## Project Structure
@@ -27,6 +27,7 @@ im-apps-utils/
 │   ├── oxc-config/          # Shared Oxlint + Oxfmt configuration with vendored anti-slop rules
 │   │   ├── src/            # oxlint/oxfmt presets (built to build/)
 │   │   └── anti-slop/      # Vendored upstream plugin; never edit, lint or format it
+│   ├── release-config/      # Shared semantic-release config factory
 │   └── web-utils/           # Frontend utilities for React apps
 │       ├── src/
 │       │   └── index.ts    # Class name utilities, browser detection, math helpers
@@ -81,16 +82,28 @@ const clampedValue = clamp(value, 0, 100);
 ```
 
 ### @imapps/oxc-config
-Shared Oxlint and Oxfmt configuration, with the [anti-slop](https://github.com/dmmulroy/anti-slop) rules vendored in `anti-slop/`. Exports `./oxlint` (spread into `defineConfig` in `oxlint.config.ts`), `./oxfmt` (re-exported from `oxfmt.config.ts`) and `./anti-slop` (the plugin). It ships built JS, so `bun run build:config` (run automatically by `lint`, `lint:fix`, `format` and the pre-commit hook) must build it before Oxlint can load the plugin.
+Shared Oxlint and Oxfmt configuration, with the [anti-slop](https://github.com/dmmulroy/anti-slop) rules vendored in `anti-slop/`. Exports `./oxlint` (spread into `defineConfig` in `oxlint.config.ts`), `./oxfmt` (re-exported from `oxfmt.config.ts`) and `./anti-slop` (the plugin). It ships built JS, so `bun run build:config` (run automatically by `lint`, `lint:fix`, `format` and the pre-commit hook) must build it before Oxlint can load the plugin. `oxlint`, `oxfmt` and `@oxlint/plugins` are its dependencies, so consumers never pin them.
+
+### @imapps/release-config
+Shared semantic-release config. Consumers add `release.config.mjs`:
+```js
+import { createReleaseConfig } from '@imapps/release-config';
+
+export default createReleaseConfig({ assets: ['packages/*/package.json'], prepareCmd: '...' });
+```
+Options: `assets` (committed on top of package.json + CHANGELOG.md), `prepareCmd` (via @semantic-release/exec), `npm` (bump root version, default true, never publishes), `github` (GitHub release, default false), `repositoryUrl`. Plugins resolve from this package, so consumers depend only on `semantic-release` and `@imapps/release-config`.
+
+### Renovate preset
+`default.json` is the shared Renovate preset; every repo's `renovate.json` extends `local>igor-siergiej/utils`. Weekly (Monday before 6am), grouped, minor/patch automerge once CI passes, `@imapps/*` picked up immediately.
 
 ## Development Workflow
 
 ### Key Scripts (run from root)
 - `bun run build` - Build all packages
 - `bun run clean` - Clean all build outputs
-- `bun run lint` - Build `@imapps/oxc-config`, then `oxlint && oxfmt --check`
-- `bun run lint:fix` - Auto-fix with `oxlint --fix`, format with `oxfmt`, then re-lint
-- `bun run format` - Format code with Oxfmt (code and JSON only; Markdown/YAML are not formatted)
+- `bun run lint` - Build `@imapps/oxc-config`, then `vp check` (lint + format check)
+- `bun run lint:fix` - Same with `vp check --fix`
+- `bun run format` - Format code with `vp fmt` (code and JSON only; Markdown/YAML are not formatted)
 - `bun run build:config` - Build only `@imapps/oxc-config` (the Oxlint plugin and presets)
 
 Run `bun run lint:fix` before finishing; fix anti-slop violations, never suppress them.
@@ -106,7 +119,7 @@ Publishing is fully automated via GitHub Actions:
 
 1. **Trigger**: Push to main branch or manual GitHub release
 2. **Process**:
-   - GitHub Actions runs semantic-release via `bunx semantic-release`
+   - GitHub Actions runs `bun run release` (builds `@imapps/release-config`, then semantic-release)
    - Auto-derives next version from commit messages (conventional commits)
    - Updates all package.json versions and commits changes
    - Builds all workspaces
