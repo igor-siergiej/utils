@@ -26,10 +26,11 @@
     "build"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "clean": "rimraf build",
-    "prepack": "bun run clean && bun run build"
+    "prepack": "bun run clean && bun run build",
+    "test": "vitest run"
   },
   "sideEffects": false,
   "peerDependencies": {
@@ -42,6 +43,11 @@
     "react-router-dom": "^7.9.1",
     "rimraf": "^6.0.1",
     "tsup": "^8.5.0",
-    "typescript": "^5.9.2"
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
   }
 }

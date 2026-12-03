@@ -15,3 +15,4 @@ build
 
 # oxc-config test fixtures
 packages/oxc-config/.tmp-fixtures/
+.tooling

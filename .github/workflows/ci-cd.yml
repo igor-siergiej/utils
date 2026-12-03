@@ -25,6 +25,23 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run test
 
+  fallow:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: fallow-rs/fallow@e36026dfc0f00bfdf8dab889efc58ab86e5ec466 # v2
+        with:
+          command: audit
+          comment: true
+          review-comments: true
+          gate: all
+
   release:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
