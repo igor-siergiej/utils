@@ -28,6 +28,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "typecheck": "tsc --noEmit",
     "clean": "rimraf build",
     "prepack": "bun run clean && bun run build",
     "test": "tsup && vitest run"
@@ -40,7 +41,7 @@
     "rimraf": "^6.0.1",
     "tsup": "^8.5.0",
     "typescript": "^5.9.2",
-    "vitest": "^3.2.4"
+    "vitest": "^4.1.10"
   },
   "peerDependencies": {
     "@oxlint/plugins": ">=1.90.0 <2",
