@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for IM Apps repos. Extend with github>igor-siergiej/utils.",
+  "extends": ["config:recommended", ":semanticCommits", ":dependencyDashboard", "helpers:pinGitHubActionDigests"],
+  "timezone": "Europe/London",
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": { "enabled": true, "automerge": true },
+  "packageRules": [
+    {
+      "description": "Non-major updates merge on their own once CI passes; majors wait for review.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Shared @imapps packages release together; pick them up as soon as they publish.",
+      "matchPackageNames": ["@imapps/**"],
+      "groupName": "imapps packages",
+      "schedule": ["at any time"]
+    },
+    {
+      "description": "vite-plus pins its own oxlint/oxfmt/vitest; bump the toolchain as one.",
+      "matchPackageNames": ["vite-plus", "vite", "@voidzero-dev/**", "oxlint", "oxfmt", "@oxlint/plugins", "vitest", "@vitest/**"],
+      "groupName": "toolchain"
+    },
+    { "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"], "groupName": "react" },
+    { "matchPackageNames": ["radix-ui", "@radix-ui/**"], "groupName": "radix" },
+    { "matchPackageNames": ["semantic-release", "@semantic-release/**", "@commitlint/**"], "groupName": "release tooling" },
+    { "matchPackageNames": ["astro", "@astrojs/**", "@keystatic/**"], "groupName": "astro" },
+    { "matchManagers": ["github-actions"], "groupName": "github actions" },
+    {
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev dependencies (non-major)"
+    },
+    { "matchManagers": ["docker-compose", "dockerfile"], "matchUpdateTypes": ["minor", "patch", "digest"], "groupName": "docker images (non-major)" }
+  ]
+}
