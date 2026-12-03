@@ -27,6 +27,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "typecheck": "tsc --noEmit",
     "clean": "rimraf build",
     "prepack": "bun run clean && bun run build"
   },
