@@ -1,3 +1,10 @@
+## [9.2.1](https://github.com/igor-siergiej/utils/compare/v9.2.0...v9.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api-utils:** log the name, message and stack of Error values ([#46](https://github.com/igor-siergiej/utils/issues/46)) ([1d60f2a](https://github.com/igor-siergiej/utils/commit/1d60f2a718bf58c84bebf1267793917218e9a1ff))
+
 # [9.2.0](https://github.com/igor-siergiej/utils/compare/v9.1.0...v9.2.0) (2026-12-03)
 
 
