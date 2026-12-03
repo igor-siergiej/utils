@@ -1,6 +1,6 @@
 {
   "name": "@imapps/release-config",
-  "version": "9.3.0",
+  "version": "9.4.0",
   "description": "Shared semantic-release configuration for IM Apps projects",
   "author": "igor-siergiej",
   "license": "AGPL-3.0 license",

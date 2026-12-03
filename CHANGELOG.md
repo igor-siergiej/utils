@@ -1,3 +1,10 @@
+# [9.4.0](https://github.com/igor-siergiej/utils/compare/v9.3.0...v9.4.0) (2026-12-03)
+
+
+### Features
+
+* add @imapps/release-config and shared Renovate preset, move to Vite+ hooks ([#48](https://github.com/igor-siergiej/utils/issues/48)) ([aad3c30](https://github.com/igor-siergiej/utils/commit/aad3c30a7c1c6b7743c45afd69271ab1eadec1bd))
+
 # [9.3.0](https://github.com/igor-siergiej/utils/compare/v9.2.1...v9.3.0) (2026-12-03)
 
 
