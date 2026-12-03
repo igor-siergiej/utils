@@ -56,4 +56,20 @@ describe('DependencyContainer', () => {
         di.registerSingleton('foo', Foo);
         expect(() => di.registerSingleton('foo', Foo)).toThrow(/already registered/);
     });
+    it('registers a factory that runs once, on first resolve', () => {
+        const di = DependencyContainer.getInstance<Deps>();
+        let calls = 0;
+
+        di.registerFactory('foo', () => {
+            calls += 1;
+
+            return new Foo(7);
+        });
+
+        expect(calls).toBe(0);
+        expect(di.resolve('foo').n).toBe(7);
+        expect(di.resolve('foo')).toBe(di.resolve('foo'));
+        expect(calls).toBe(1);
+        expect(() => di.registerFactory('foo', () => new Foo(8))).toThrow(/already registered/);
+    });
 });
