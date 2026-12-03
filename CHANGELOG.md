@@ -1,3 +1,10 @@
+# [9.2.0](https://github.com/igor-siergiej/utils/compare/v9.1.0...v9.2.0) (2026-12-03)
+
+
+### Features
+
+* **web-utils:** add cn() and align tooling on TS 7, oxlint 1.96 ([#45](https://github.com/igor-siergiej/utils/issues/45)) ([ffb82a3](https://github.com/igor-siergiej/utils/commit/ffb82a3a895b3bd72e108aa441f7792cd7125181))
+
 # [9.1.0](https://github.com/igor-siergiej/utils/compare/v9.0.0...v9.1.0) (2026-12-02)
 
 
