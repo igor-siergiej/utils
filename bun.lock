@@ -20,7 +20,7 @@
       "version": "9.4.0",
       "dependencies": {
         "hono": "^4.6.14",
-        "minio": "^8.0.0",
+        "minio": "^8.0.7",
       },
       "devDependencies": {
         "@types/node": "^26.6.11",
