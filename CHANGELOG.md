@@ -1,3 +1,11 @@
+## [9.4.1](https://github.com/igor-siergiej/utils/compare/v9.4.0...v9.4.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update dependency hono to ^4.13.23 ([#59](https://github.com/igor-siergiej/utils/issues/59)) ([6f1fd96](https://github.com/igor-siergiej/utils/commit/6f1fd960bf8db2b1e3c1aacd7ee0472b9637d10f))
+* **deps:** update dependency minio to ^8.0.7 ([#53](https://github.com/igor-siergiej/utils/issues/53)) ([f26a9e5](https://github.com/igor-siergiej/utils/commit/f26a9e54734c4e61f12931d737d0955b035bbc41))
+
 # [9.4.0](https://github.com/igor-siergiej/utils/compare/v9.3.0...v9.4.0) (2026-12-03)
 
 

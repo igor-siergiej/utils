@@ -2,7 +2,7 @@
   "name": "utils",
   "private": true,
   "type": "module",
-  "version": "9.4.0",
+  "version": "9.4.1",
   "description": "Monorepo for shared utilities across IM Apps projects",
   "repository": {
     "type": "git",

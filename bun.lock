@@ -17,7 +17,7 @@
     },
     "packages/api-utils": {
       "name": "@imapps/api-utils",
-      "version": "9.4.0",
+      "version": "9.4.1",
       "dependencies": {
         "hono": "^4.13.23",
         "minio": "^8.0.7",
@@ -37,14 +37,14 @@
     },
     "packages/dev-scripts": {
       "name": "@imapps/dev-scripts",
-      "version": "9.4.0",
+      "version": "9.4.1",
       "bin": {
         "fallow-audit": "./bin/fallow-audit.sh",
       },
     },
     "packages/oxc-config": {
       "name": "@imapps/oxc-config",
-      "version": "9.4.0",
+      "version": "9.4.1",
       "dependencies": {
         "@oxlint/plugins": "1.96.0",
         "oxfmt": "0.81.0",
@@ -60,7 +60,7 @@
     },
     "packages/release-config": {
       "name": "@imapps/release-config",
-      "version": "9.4.0",
+      "version": "9.4.1",
       "dependencies": {
         "@semantic-release/changelog": "^7.0.0",
         "@semantic-release/commit-analyzer": "^13.0.1",
@@ -83,7 +83,7 @@
     },
     "packages/web-utils": {
       "name": "@imapps/web-utils",
-      "version": "9.4.0",
+      "version": "9.4.1",
       "dependencies": {
         "clsx": "^2.1.1",
         "tailwind-merge": "^3.7.3",
