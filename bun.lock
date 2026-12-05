@@ -78,7 +78,7 @@
         "vitest": "^4.1.10",
       },
       "peerDependencies": {
-        "semantic-release": ">=25.0.0",
+        "semantic-release": ">=25.0.9",
       },
     },
     "packages/web-utils": {
