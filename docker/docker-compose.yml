@@ -25,7 +25,7 @@ services:
   # 2. RustFS Service (S3-compatible object storage)
   # -------------------------------------------------------------------------
   rustfs:
-    image: rustfs/rustfs:1.0.3@sha256:9ca9559533b537d10482fe923288b676ad08f92a7069d9a17327fbae3cab688b
+    image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     container_name: dev-rustfs
     restart: always
     ports:
@@ -49,7 +49,7 @@ services:
   # 3. Bucket creation (one-shot, idempotent)
   # -------------------------------------------------------------------------
   rustfs-setup:
-    image: rustfs/rc:v0.1.36@sha256:ab024bfebee49a750ce886b4c70963ccd9ddaa03f491704a90710641d7a26699
+    image: rustfs/rc:v0.1.38@sha256:3c080aff53f0d3b06554fd08711d05c80be40bd7e56001874d7df5e18d5ec88a
     container_name: dev-rustfs-setup
     depends_on:
       rustfs:
