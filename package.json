@@ -8,7 +8,7 @@
     "type": "git",
     "url": "https://github.com/igor-siergiej/utils.git"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "workspaces": [
     "packages/*"
   ],
