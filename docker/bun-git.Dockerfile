@@ -1,7 +1,7 @@
 # Custom Bun image with git and openssh for GitLab CI
 # Based on official oven/bun image with additional CI/CD dependencies
 
-ARG BUN_VERSION=1.1.38
+ARG BUN_VERSION=1.4.5
 FROM oven/bun:${BUN_VERSION}
 
 # Install git, openssh, and other CI dependencies
