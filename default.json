@@ -7,18 +7,27 @@
   "prConcurrentLimit": 5,
   "prHourlyLimit": 0,
   "rangeStrategy": "bump",
-  "lockFileMaintenance": { "enabled": true, "automerge": true },
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "lockFileMaintenance": { "enabled": true, "automerge": false },
   "packageRules": [
     {
-      "description": "Non-major updates merge on their own once CI passes; majors wait for review.",
+      "description": "Only dev tooling and GitHub Actions merge on their own once CI passes; majors and anything that ships in a runtime image wait for review.",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true
     },
     {
-      "description": "Shared @imapps packages release together; pick them up as soon as they publish.",
+      "description": "Shared @imapps packages release together; pick them up as soon as they publish (no cooldown). Runtime ones still need review since automerge is dev-only.",
       "matchPackageNames": ["@imapps/**"],
       "groupName": "imapps packages",
-      "schedule": ["at any time"]
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null
     },
     {
       "description": "vite-plus pins its own oxlint/oxfmt/vitest; bump the toolchain as one.",
