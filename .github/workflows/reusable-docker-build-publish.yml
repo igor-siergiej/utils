@@ -53,7 +53,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Cleanup old Docker images
-        uses: igor-siergiej/utils/.github/actions/cleanup-docker-hub@bd77588d7f1889cf8c42b56ec53161e7a0efeb32 # main
+        uses: igor-siergiej/utils/.github/actions/cleanup-docker-hub@e9898e8f42caffb2ef70d27af128fe685c9d9af4 # main
         with:
           image: igurusama/imapps
           tag-prefix: ${{ steps.repo-name.outputs.repo }}-${{ matrix.service }}
