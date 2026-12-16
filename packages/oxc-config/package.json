@@ -45,8 +45,8 @@
     "url": "git+https://github.com/igor-siergiej/utils.git"
   },
   "dependencies": {
-    "@oxlint/plugins": "1.96.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0"
+    "@oxlint/plugins": "1.97.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0"
   }
 }
