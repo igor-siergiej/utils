@@ -53,7 +53,7 @@
     "minio": "^8.0.7"
   },
   "peerDependencies": {
-    "mongodb": "^7.10.0"
+    "mongodb": "^7.10.1"
   },
   "peerDependenciesMeta": {
     "mongodb": {
